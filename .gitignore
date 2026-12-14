@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+models/
+output/
+runtime/
+assets/references/
+*.safetensors
+*.ckpt
+*.db
+*.pem
+*.key

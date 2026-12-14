@@ -1,0 +1,22 @@
+<article class="post-card">
+    <header class="byline">
+        <span class="avatar">
+            <img src="{{ avatar|default('/avatar') }}" alt="">
+        </span>
+        <div>
+            <strong>{{ p.role.name }}</strong><small>
+                {% if p.published %}
+                    {{ p.published|display_time }}
+                {% else %}
+                    草稿
+                {% endif %}
+            </small>
+        </div>
+    </header>
+    <p class="body">{{ p.scene.body }}</p>
+    {% if p.image %}
+        <img class="illustration"
+             src="{{ img|default('/posts/' ~ p.id ~ '/image.png?r=' ~ p.revision) }}"
+             alt="{{ p.scene.place }} · {{ p.scene.action }}">
+    {% endif %}
+</article>

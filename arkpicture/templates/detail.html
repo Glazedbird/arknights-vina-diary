@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block main %}
+    <a class="back" href="/">← 动态列表</a>
+    <section id="detail" data-id="{{ p.id }}" data-revision="{{ p.revision }}">
+        {% if p.scene %}
+            {% include "card.html" %}
+        {% else %}
+            <h1>{{ p.theme }}</h1>
+        {% endif %}
+        {% for j in jobs %}
+            <p class="status" data-job="{{ j.id }}" data-state="{{ j.status }}">
+                {{ {'story':'构思故事','draw':'绘制插画','reply':'维娜正在回复'}.get(j.stage,j.stage) }} · {{ {'queued':'排队中','running':'进行中','failed':'失败'}.get(j.status,j.status) }}
+                {% if j.status=='failed' %}
+                    {{ j.error }}
+                    <button data-retry="{{ j.id }}">重试</button>
+                {% endif %}
+            </p>
+        {% endfor %}
+        {% if p.state=='draft' %}
+            <details>
+                <summary>修改草稿</summary>
+                <form id="edit">
+                    {% for key,label in [('body','正文'),('place','地点'),('people','人物'),('time','时间'),('action','动作'),('object','物件'),('event','事件经过'),('prompt','绘图描述')] %}
+                        <label>
+                            {{ label }}<textarea name="{{ key }}" required>{{ p.scene[key] }}</textarea>
+                        </label>
+                    {% endfor %}
+                    <button>保存修改</button>
+                </form>
+            </details>
+            <div class="row actions">
+                <button id="redraw" class="secondary">重新绘图</button>
+                <button id="publish">发布动态</button>
+            </div>
+        {% elif p.state=='published' %}
+            <a class="save" download href="/posts/{{ p.id }}/card.png">保存图文卡 ↓</a>
+            <section class="discussion">
+                <h2>与维娜交流</h2>
+                {% for m in messages %}
+                    <p>
+                        <strong>{{ '我' if m.kind=='user' else '维娜' }}</strong> {{ m.text }}
+                    </p>
+                {% endfor %}
+                <form id="chat">
+                    <label for="text">留言</label>
+                    <div class="row">
+                        <input id="text" required maxlength="1000" placeholder="接着这个故事聊聊">
+                        <button>发送</button>
+                    </div>
+                </form>
+            </section>
+        {% endif %}
+    </section>
+{% endblock %}

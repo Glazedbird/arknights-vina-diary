@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+    <header class="mast">
+        <div>
+            <small>个人手记</small>
+            <h1>维娜的动态</h1>
+        </div>
+        <img class="hero" src="/avatar" alt="异格维娜默认立绘">
+    </header>
+    <form id="compose">
+        <label for="theme">今天想听什么故事？</label>
+        <div class="row">
+            <input id="theme" maxlength="400" required placeholder="雨停后的站台">
+            <button>生成动态</button>
+        </div>
+    </form>
+    {% for p in posts %}
+        <a class="feeditem" href="/posts/{{ p.id }}">
+            {% if p.state in ('draft', 'published') and p.scene and p.image %}
+                {% include "card.html" %}
+            {% else %}
+                <small>草稿</small>
+                <h2>{{ p.theme }}</h2>
+            {% endif %}
+        </a>
+    {% endfor %}
+{% endblock %}
